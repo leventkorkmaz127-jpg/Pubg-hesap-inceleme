@@ -1,0 +1,84 @@
+import streamlit as st # "İmport" değil "import" (Küçük harf olmalı)
+
+# --- SAYFA AYARLARI ---
+st.set_page_config(page_title="OZZYM x SOLFEJ | PUBG Mobile Market", layout="wide")
+
+# --- CUSTOM CSS ---
+st.markdown("""
+    <style>
+    .main { background-color: #0e1117; color: white; }
+    .stButton>button { width: 100%; background-color: #ff4b4b; color: white; border-radius: 10px; }
+    .account-card { 
+        background-color: #1a1c24; 
+        padding: 20px; 
+        border-radius: 15px; 
+        border: 1px solid #d4af37;
+        margin-bottom: 20px;
+    }
+    .price-tag { color: #00ff00; font-size: 24px; font-weight: bold; }
+    .destansi { color: #ff00ff; font-weight: bold; }
+    </style>
+    """, unsafe_allow_html=True)
+
+# --- BAŞLIK VE LOGO ALANI ---
+st.title("🔥 OZZYM x SOLFEJ HESAP PAZARI 🔥")
+st.markdown("> **GÜNCEL DURUM:** 40 Kiralık Hesaptan 36'sı Dolu! Son 4 Hesap İçin Acele Edin.")
+
+# --- KİRA KANALI BUTONU ---
+st.sidebar.header("📢 KİRA KANALI")
+st.sidebar.markdown("[TELEGRAM KANALIMIZA KATIL](https://t.me/+abIU7DtEAWE5NTg0)")
+st.sidebar.info("İletişim: +90 537 893 92 19")
+
+# --- HESAP VERİLERİ ---
+hesaplar = [
+    {
+        "isim": "KOLEKSİYONLUK DEV HESAP (100 LVL)",
+        "destansi": "400+ Single",
+        "ozellik": "Firavun 7LV Max, 8x X-Suit, 15x Spor Araba",
+        "fiyat": "115.000₺",
+        "tip": "Koleksiyon"
+    },
+    {
+        "isim": "BUZ HASTALARINA ÖZEL",
+        "destansi": "130+ Destansı",
+        "ozellik": "Buz Diyarı M416 6 LVL, 10 Nihai Set",
+        "fiyat": "15.000₺",
+        "tip": "Trend"
+    },
+    {
+        "isim": "ÖĞRENCİ DOSTU TDM HESABI",
+        "destansi": "TDM Kombinli",
+        "ozellik": "Gökbıçak M416 5 LVL, 3 LVL Silahlar",
+        "fiyat": "3.300₺",
+        "tip": "Öğrenci"
+    },
+    {
+        "isim": "NADİR TREND BEBEK",
+        "destansi": "140+ Destansı",
+        "ozellik": "Buz M4 Max, Maskara M4 Max, Apollo Mor Hayalet",
+        "fiyat": "25.000₺",
+        "tip": "VİP"
+    }
+]
+
+# --- FİLTRELEME ---
+st.subheader("🔎 Hesap Bul")
+# Burada "VİP" öncesi virgül eklendi:
+kategori = st.selectbox("Kategori Seçin", ["Hepsi", "Öğrenci", "Trend", "Koleksiyon", "VİP"])
+
+# Hata buradaydı: Satır başındaki boşlukları sildik
+if kategori == "Hepsi":
+    sergilenecek_hesaplar = hesaplar
+else:
+    sergilenecek_hesaplar = [h for h in hesaplar if h["tip"] == kategori]
+
+# Hesapları Ekrana Basma
+for hesap in sergilenecek_hesaplar:
+    st.markdown(f"""
+    <div class="account-card">
+        <h3>{hesap['isim']}</h3>
+        <p><span class="destansi">Destansı:</span> {hesap['destansi']}</p>
+        <p><b>Özellikler:</b> {hesap['ozellik']}</p>
+        <p class="price-tag">{hesap['fiyat']}</p>
+    </div>
+    """, unsafe_allow_html=True)
